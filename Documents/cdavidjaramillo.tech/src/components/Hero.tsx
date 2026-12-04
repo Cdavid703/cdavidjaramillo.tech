@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useLang, Tx } from '@/context/LangContext'
 
 export default function Hero() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const h = t.hero
   const [roleIdx,   setRoleIdx]   = useState(0)
   const [displayed, setDisplayed] = useState('')
@@ -67,7 +67,7 @@ export default function Hero() {
               <Tx s={h.tagline} />
             </p>
 
-            <div className="delay-4 flex flex-col sm:flex-row gap-3 mb-12">
+            <div className="delay-4 flex flex-col sm:flex-row gap-3 mb-6">
               <button onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                 className="px-7 py-3 rounded-xl bg-gradient-to-r from-[#00d4ff] to-[#7c3aed] text-black font-semibold hover:opacity-90 transition-opacity text-sm">
                 {h.cta1}
@@ -78,10 +78,25 @@ export default function Hero() {
               </button>
             </div>
 
+            <div className="w-full mb-10" aria-label="Juegos interactivos">
+              <p className="text-xs text-[#9ca3af] mb-3">{lang === 'es' ? 'Juega y descubre' : lang === 'fr' ? 'Jouez et découvrez' : 'Play and discover'} · +18</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="/toxicometro/" className="min-h-12 flex items-center justify-between gap-3 px-5 py-3 rounded-xl border border-[#cffa3f]/40 bg-[#cffa3f]/10 text-[#d7f04a] font-semibold text-sm hover:bg-[#cffa3f]/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cffa3f] transition-colors">
+                  <span>Toxicómetro</span><span aria-hidden="true">↗</span>
+                </a>
+                <a href="/zungometro/" className="min-h-12 flex items-center justify-between gap-3 px-5 py-3 rounded-xl border border-[#ff5f9e]/40 bg-[#ff5f9e]/10 text-[#ff9bc6] font-semibold text-sm hover:bg-[#ff5f9e]/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff5f9e] transition-colors">
+                  <span>Zungómetro</span><span aria-hidden="true">↗</span>
+                </a>
+                <a href="/memoria/" className="min-h-12 flex items-center justify-between gap-3 px-5 py-3 rounded-xl border border-[#00d4ff]/40 bg-[#00d4ff]/5 text-[#00d4ff] font-semibold text-sm hover:bg-[#00d4ff]/10 focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors">
+                  <span>Memoria</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
             <div className="delay-4 grid grid-cols-3 gap-6 pt-8 border-t border-[#1e1e1e] w-full">
               {[
-                { value: '15+', label: h.stat1 },
-                { value: '90%', label: h.stat2 },
+                { value: '2023', label: h.stat1 },
+                { value: '>11×', label: h.stat2 },
                 { value: '3',   label: h.stat3 },
               ].map(s => (
                 <div key={s.label}>

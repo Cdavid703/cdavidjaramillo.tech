@@ -4,10 +4,10 @@ import { translations, Lang, T } from '@/lib/i18n'
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: T }
 
-const LangContext = createContext<Ctx>({ lang: 'en', setLang: () => {}, t: translations.en })
+const LangContext = createContext<Ctx>({ lang: 'es', setLang: () => {}, t: translations.es })
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en')
+  const [lang, setLang] = useState<Lang>('es')
   return (
     <LangContext.Provider value={{ lang, setLang, t: translations[lang] }}>
       {children}
